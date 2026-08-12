@@ -13,7 +13,7 @@
     <div class="flex items-center gap-2">
       <img src="images/logo.svg" alt="" class=" h-6" />
     </div>
-    <button class="flex items-center gap-2 bg-[#171732] px-4 py-2 rounded-lg text-sm hover:bg-[#22224a]">
+    <button id="unitsButton" class="flex items-center gap-2 bg-[#171732] px-4 py-2 rounded-lg text-sm hover:bg-[#22224a]">
       <img src="images/icon-units.svg" alt="" class="w-4 h-4" />
       Units
       <img src="images/icon-dropdown.svg" alt="" class="w-3 h-3" />
@@ -26,9 +26,9 @@
     <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-xl mx-auto">
       <div class="flex items-center gap-2 bg-[#171732] rounded-lg px-4 py-3 flex-1">
         <img src="images/icon-search.svg" alt="" class="w-4 h-4" />
-        <input type="text" placeholder="Search for a place..." class="bg-transparent outline-none w-full placeholder-gray-400" />
+        <input id="searchInput" type="text" placeholder="Search for a place..." class="bg-transparent outline-none w-full placeholder-gray-400" />
       </div>
-      <button class="bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-lg font-medium">Search</button>
+      <button class="bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-lg font-medium" id="searchButton">Search</button>
     </div>
   </div>
 
@@ -40,12 +40,12 @@
       <!-- Current weather card -->
       <div class="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-2xl p-8 flex items-center justify-between mb-6">
         <div>
-          <h2 class="text-2xl font-bold">Berlin, Germany</h2>
-          <p class="text-indigo-200 mt-1">Tuesday, Aug 5, 2025</p>
+          <h2 class="text-2xl font-bold" id="location">Berlin, Germany</h2>
+          <p class="text-indigo-200 mt-1" id="date">Tuesday, Aug 5, 2025</p>
         </div>
         <div class="flex items-center gap-4">
-          <img src="images/icon-sunny.webp" alt="" class="w-16 h-16" />
-          <span class="text-6xl font-bold">20°</span>
+          <img src="images/icon-sunny.webp" alt="" class="w-16 h-16" id="currentIcon" />
+          <span class="text-6xl font-bold" id="currentTemp">20°</span>
         </div>
       </div>
 
@@ -53,59 +53,59 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         <div class="bg-[#171732] rounded-xl p-4">
           <p class="text-gray-400 text-sm mb-2">Feels Like</p>
-          <p class="text-2xl font-semibold">18°</p>
+          <p class="text-2xl font-semibold" id="feelsLikeValue">18°</p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4">
           <p class="text-gray-400 text-sm mb-2">Humidity</p>
-          <p class="text-2xl font-semibold">46%</p>
+          <p class="text-2xl font-semibold" id="humidityValue">46%</p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4">
           <p class="text-gray-400 text-sm mb-2">Wind</p>
-          <p class="text-2xl font-semibold">14 km/h</p>
+          <p class="text-2xl font-semibold" id="windValue">14 km/h</p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4">
           <p class="text-gray-400 text-sm mb-2">Precipitation</p>
-          <p class="text-2xl font-semibold">0 mm</p>
+          <p class="text-2xl font-semibold" id="precipValue">0 mm</p>
         </div>
       </div>
 
       <!-- Daily forecast -->
       <h3 class="text-lg font-semibold mb-4">Daily forecast</h3>
-      <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+      <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3" id="dailyForecastContainer">
         <div class="bg-[#171732] rounded-xl p-4 text-center">
-          <p class="text-sm text-gray-300 mb-3">Tue</p>
-          <img src="images/icon-rain.webp" alt="" class="w-10 h-10 mx-auto mb-3" />
-          <p class="text-sm"><span class="font-semibold">20°</span> <span class="text-gray-400">14°</span></p>
+          <p class="text-sm text-gray-300 mb-3" id="day0Name">Tue</p>
+          <img src="images/icon-rain.webp" alt="" class="w-10 h-10 mx-auto mb-3" id="day0Icon" />
+          <p class="text-sm"><span class="font-semibold" id="day0High">20°</span> <span class="text-gray-400" id="day0Low">14°</span></p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4 text-center">
-          <p class="text-sm text-gray-300 mb-3">Wed</p>
-          <img src="images/icon-storm.webp" alt="" class="w-10 h-10 mx-auto mb-3" />
-          <p class="text-sm"><span class="font-semibold">21°</span> <span class="text-gray-400">15°</span></p>
+          <p class="text-sm text-gray-300 mb-3" id="day1Name">Wed</p>
+          <img src="images/icon-storm.webp" alt="" class="w-10 h-10 mx-auto mb-3" id="day1Icon" />
+          <p class="text-sm"><span class="font-semibold" id="day1High">21°</span> <span class="text-gray-400" id="day1Low">15°</span></p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4 text-center">
-          <p class="text-sm text-gray-300 mb-3">Thu</p>
-          <img src="images/icon-sunny.webp" alt="" class="w-10 h-10 mx-auto mb-3" />
-          <p class="text-sm"><span class="font-semibold">24°</span> <span class="text-gray-400">14°</span></p>
+          <p class="text-sm text-gray-300 mb-3" id="day2Name">Thu</p>
+          <img src="images/icon-sunny.webp" alt="" class="w-10 h-10 mx-auto mb-3" id="day2Icon" />
+          <p class="text-sm"><span class="font-semibold" id="day2High">24°</span> <span class="text-gray-400" id="day2Low">14°</span></p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4 text-center">
-          <p class="text-sm text-gray-300 mb-3">Fri</p>
-          <img src="images/icon-partly-cloudy.webp" alt="" class="w-10 h-10 mx-auto mb-3" />
-          <p class="text-sm"><span class="font-semibold">25°</span> <span class="text-gray-400">13°</span></p>
+          <p class="text-sm text-gray-300 mb-3" id="day3Name">Fri</p>
+          <img src="images/icon-partly-cloudy.webp" alt="" class="w-10 h-10 mx-auto mb-3" id="day3Icon" />
+          <p class="text-sm"><span class="font-semibold" id="day3High">25°</span> <span class="text-gray-400" id="day3Low">13°</span></p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4 text-center">
-          <p class="text-sm text-gray-300 mb-3">Sat</p>
-          <img src="images/icon-storm.webp" alt="" class="w-10 h-10 mx-auto mb-3" />
-          <p class="text-sm"><span class="font-semibold">21°</span> <span class="text-gray-400">15°</span></p>
+          <p class="text-sm text-gray-300 mb-3" id="day4Name">Sat</p>
+          <img src="images/icon-storm.webp" alt="" class="w-10 h-10 mx-auto mb-3" id="day4Icon" />
+          <p class="text-sm"><span class="font-semibold" id="day4High">21°</span> <span class="text-gray-400" id="day4Low">15°</span></p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4 text-center">
-          <p class="text-sm text-gray-300 mb-3">Sun</p>
-          <img src="images/icon-snow.webp" alt="" class="w-10 h-10 mx-auto mb-3" />
-          <p class="text-sm"><span class="font-semibold">25°</span> <span class="text-gray-400">16°</span></p>
+          <p class="text-sm text-gray-300 mb-3" id="day5Name">Sun</p>
+          <img src="images/icon-snow.webp" alt="" class="w-10 h-10 mx-auto mb-3" id="day5Icon" />
+          <p class="text-sm"><span class="font-semibold" id="day5High">25°</span> <span class="text-gray-400" id="day5Low">16°</span></p>
         </div>
         <div class="bg-[#171732] rounded-xl p-4 text-center">
-          <p class="text-sm text-gray-300 mb-3">Mon</p>
-          <img src="images/icon-fog.webp" alt="" class="w-10 h-10 mx-auto mb-3" />
-          <p class="text-sm"><span class="font-semibold">24°</span> <span class="text-gray-400">15°</span></p>
+          <p class="text-sm text-gray-300 mb-3" id="day6Name">Mon</p>
+          <img src="images/icon-fog.webp" alt="" class="w-10 h-10 mx-auto mb-3" id="day6Icon" />
+          <p class="text-sm"><span class="font-semibold" id="day6High">24°</span> <span class="text-gray-400" id="day6Low">15°</span></p>
         </div>
       </div>
     </div>
@@ -114,47 +114,47 @@
     <div class="bg-[#131329] rounded-2xl p-5 h-fit">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-semibold">Hourly forecast</h3>
-        <button class="flex items-center gap-1 bg-[#22224a] px-3 py-1.5 rounded-lg text-sm">
-          Tuesday <img src="images/icon-dropdown.svg" alt="" class="w-3 h-3" />
+        <button id="hourlyDayButton" class="flex items-center gap-1 bg-[#22224a] px-3 py-1.5 rounded-lg text-sm">
+          <span id="hourlyDayLabel">Tuesday</span> <img src="images/icon-dropdown.svg" alt="" class="w-3 h-3" />
         </button>
       </div>
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-3" id="hourlyForecastContainer">
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" /> 3 PM</span>
-          <span>20°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" id="hour0Icon" /> <span id="hour0Label">3 PM</span></span>
+          <span id="hour0Temp">20°</span>
         </div>
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-partly-cloudy.webp" alt="" class="w-6 h-6" /> 4 PM</span>
-          <span>20°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-partly-cloudy.webp" alt="" class="w-6 h-6" id="hour1Icon" /> <span id="hour1Label">4 PM</span></span>
+          <span id="hour1Temp">20°</span>
         </div>
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-sunny.webp" alt="" class="w-6 h-6" /> 5 PM</span>
-          <span>20°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-sunny.webp" alt="" class="w-6 h-6" id="hour2Icon" /> <span id="hour2Label">5 PM</span></span>
+          <span id="hour2Temp">20°</span>
         </div>
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" /> 6 PM</span>
-          <span>19°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" id="hour3Icon" /> <span id="hour3Label">6 PM</span></span>
+          <span id="hour3Temp">19°</span>
         </div>
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" /> 7 PM</span>
-          <span>18°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" id="hour4Icon" /> <span id="hour4Label">7 PM</span></span>
+          <span id="hour4Temp">18°</span>
         </div>
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-fog.webp" alt="" class="w-6 h-6" /> 8 PM</span>
-          <span>18°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-fog.webp" alt="" class="w-6 h-6" id="hour5Icon" /> <span id="hour5Label">8 PM</span></span>
+          <span id="hour5Temp">18°</span>
         </div>
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" /> 9 PM</span>
-          <span>17°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" id="hour6Icon" /> <span id="hour6Label">9 PM</span></span>
+          <span id="hour6Temp">17°</span>
         </div>
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
-          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" /> 10 PM</span>
-          <span>17°</span>
+          <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" id="hour7Icon" /> <span id="hour7Label">10 PM</span></span>
+          <span id="hour7Temp">17°</span>
         </div>
       </div>
     </div>
 
   </div>
-
+<script src="script.js"></script>
 </body>
 </html>
