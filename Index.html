@@ -11,29 +11,150 @@
   <!-- Navbar -->
   <header class="flex items-center justify-between max-w-6xl mx-auto mb-16">
     <div class="flex items-center gap-2">
-      <img src="images/logo.svg" alt="" class=" h-6" />
+      <img src="images/logo.svg" alt="" class="h-6" />
     </div>
-    <button id="unitsButton" class="flex items-center gap-2 bg-[#171732] px-4 py-2 rounded-lg text-sm hover:bg-[#22224a]">
-      <img src="images/icon-units.svg" alt="" class="w-4 h-4" />
-      Units
-      <img src="images/icon-dropdown.svg" alt="" class="w-3 h-3" />
-    </button>
+
+    <!-- Units dropdown -->
+    <div class="relative">
+      <button id="unitsButton" class="flex items-center gap-2 bg-[#171732] px-4 py-2 rounded-lg text-sm hover:bg-[#22224a] focus:outline-none focus:ring-2 focus:ring-white">
+        <img src="images/icon-units.svg" alt="" class="w-4 h-4" />
+        Units
+        <img src="images/icon-dropdown.svg" alt="" class="w-3 h-3" />
+      </button>
+
+      <div id="unitsMenu" class="hidden absolute right-0 mt-2 w-56 bg-[#22224a] rounded-lg shadow-xl p-2 z-20">
+        <button id="unitsQuickToggle" class="w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm">Switch to Imperial</button>
+
+        <div class="border-t border-white/10 my-2"></div>
+        <p class="text-xs text-gray-400 px-3 pb-1">Temperature</p>
+        <button data-group="temperature" data-value="celsius" class="unit-option w-full flex items-center justify-between px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm">
+          Celsius (°C) <img src="images/icon-checkmark.svg" alt="" class="w-4 h-4 checkmark hidden" />
+        </button>
+        <button data-group="temperature" data-value="fahrenheit" class="unit-option w-full flex items-center justify-between px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm">
+          Fahrenheit (°F) <img src="images/icon-checkmark.svg" alt="" class="w-4 h-4 checkmark hidden" />
+        </button>
+
+        <div class="border-t border-white/10 my-2"></div>
+        <p class="text-xs text-gray-400 px-3 pb-1">Wind Speed</p>
+        <button data-group="wind" data-value="kmh" class="unit-option w-full flex items-center justify-between px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm">
+          km/h <img src="images/icon-checkmark.svg" alt="" class="w-4 h-4 checkmark hidden" />
+        </button>
+        <button data-group="wind" data-value="mph" class="unit-option w-full flex items-center justify-between px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm">
+          mph <img src="images/icon-checkmark.svg" alt="" class="w-4 h-4 checkmark hidden" />
+        </button>
+
+        <div class="border-t border-white/10 my-2"></div>
+        <p class="text-xs text-gray-400 px-3 pb-1">Precipitation</p>
+        <button data-group="precipitation" data-value="mm" class="unit-option w-full flex items-center justify-between px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm">
+          Millimeters (mm) <img src="images/icon-checkmark.svg" alt="" class="w-4 h-4 checkmark hidden" />
+        </button>
+        <button data-group="precipitation" data-value="inch" class="unit-option w-full flex items-center justify-between px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm">
+          Inches (in) <img src="images/icon-checkmark.svg" alt="" class="w-4 h-4 checkmark hidden" />
+        </button>
+      </div>
+    </div>
   </header>
 
   <!-- Hero + Search -->
-  <div class="max-w-6xl mx-auto text-center mb-10">
+  <div class="max-w-6xl mx-auto text-center mb-4">
     <h1 class="text-4xl md:text-5xl font-extrabold mb-8">How's the sky looking today?</h1>
-    <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-xl mx-auto">
-      <div class="flex items-center gap-2 bg-[#171732] rounded-lg px-4 py-3 flex-1">
-        <img src="images/icon-search.svg" alt="" class="w-4 h-4" />
-        <input id="searchInput" type="text" placeholder="Search for a place..." class="bg-transparent outline-none w-full placeholder-gray-400" />
+
+    <div class="relative max-w-xl mx-auto">
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <div class="flex items-center gap-2 bg-[#171732] rounded-lg px-4 py-3 flex-1 focus-within:ring-2 focus-within:ring-white">
+          <img src="images/icon-search.svg" alt="" class="w-4 h-4" />
+          <input id="searchInput" type="text" autocomplete="off" placeholder="Search for a place..." class="bg-transparent outline-none w-full placeholder-gray-400" />
+        </div>
+        <button id="searchButton" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-white">Search</button>
       </div>
-      <button class="bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-lg font-medium" id="searchButton">Search</button>
+
+      <!-- Autocomplete suggestions -->
+      <div id="searchSuggestions" class="hidden absolute left-0 right-0 sm:right-[104px] mt-2 bg-[#171732] rounded-lg shadow-xl overflow-hidden z-20 text-left"></div>
+
+      <!-- Search in progress indicator (shown over old results while a new search runs) -->
+      <div id="searchInProgress" class="hidden absolute left-0 right-0 sm:right-[104px] mt-2 bg-[#171732] rounded-lg shadow-xl px-4 py-3 flex items-center gap-2 z-20 text-left">
+        <img src="images/icon-loading.svg" alt="" class="w-4 h-4 animate-spin" />
+        <span class="text-sm text-gray-300">Search in progress</span>
+      </div>
+    </div>
+
+    <!-- No results message -->
+    <p id="noResultsMessage" class="hidden font-bold text-xl mt-8">No search result found!</p>
+  </div>
+
+  <!-- Error state -->
+  <div id="errorState" class="hidden max-w-6xl mx-auto text-center mt-10">
+    <img src="images/icon-error.svg" alt="" class="w-10 h-10 mx-auto mb-4 opacity-70" />
+    <h2 class="text-3xl font-extrabold mb-3">Something went wrong</h2>
+    <p class="text-gray-400 mb-6">We couldn't connect to the server (API error). Please try again in a few moments.</p>
+    <button id="retryButton" class="inline-flex items-center gap-2 bg-[#171732] hover:bg-[#22224a] px-5 py-2.5 rounded-lg text-sm mx-auto focus:outline-none focus:ring-2 focus:ring-white">
+      <img src="images/icon-retry.svg" alt="" class="w-4 h-4" />
+      Retry
+    </button>
+  </div>
+
+  <!-- Loading skeleton (shown only before we have any data yet) -->
+  <div id="loadingState" class="hidden max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
+    <div>
+      <div class="bg-[#171732] rounded-2xl p-8 flex flex-col items-center justify-center mb-6 h-40">
+        <div class="flex gap-1 mb-3">
+          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay:0ms"></span>
+          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay:150ms"></span>
+          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay:300ms"></span>
+        </div>
+        <p class="text-gray-400 text-sm">Loading...</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        <div class="bg-[#171732] rounded-xl p-4">
+          <p class="text-gray-400 text-sm mb-2">Feels Like</p>
+          <p class="text-2xl font-semibold text-gray-500">—</p>
+        </div>
+        <div class="bg-[#171732] rounded-xl p-4">
+          <p class="text-gray-400 text-sm mb-2">Humidity</p>
+          <p class="text-2xl font-semibold text-gray-500">—</p>
+        </div>
+        <div class="bg-[#171732] rounded-xl p-4">
+          <p class="text-gray-400 text-sm mb-2">Wind</p>
+          <p class="text-2xl font-semibold text-gray-500">—</p>
+        </div>
+        <div class="bg-[#171732] rounded-xl p-4">
+          <p class="text-gray-400 text-sm mb-2">Precipitation</p>
+          <p class="text-2xl font-semibold text-gray-500">—</p>
+        </div>
+      </div>
+      <h3 class="text-lg font-semibold mb-4">Daily forecast</h3>
+      <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+        <div class="bg-[#171732] rounded-xl h-28"></div>
+        <div class="bg-[#171732] rounded-xl h-28"></div>
+        <div class="bg-[#171732] rounded-xl h-28"></div>
+        <div class="bg-[#171732] rounded-xl h-28"></div>
+        <div class="bg-[#171732] rounded-xl h-28"></div>
+        <div class="bg-[#171732] rounded-xl h-28"></div>
+        <div class="bg-[#171732] rounded-xl h-28"></div>
+      </div>
+    </div>
+    <div class="bg-[#131329] rounded-2xl p-5 h-fit">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold">Hourly forecast</h3>
+        <span class="flex items-center gap-1 bg-[#22224a] px-3 py-1.5 rounded-lg text-sm text-gray-400">
+          <img src="images/icon-loading.svg" alt="" class="w-3 h-3 animate-spin" />
+        </span>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+        <div class="bg-[#171732] rounded-lg h-11"></div>
+      </div>
     </div>
   </div>
 
   <!-- Main content -->
-  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
+  <div id="weatherContent" class="hidden max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
 
     <!-- Left column -->
     <div>
@@ -114,10 +235,24 @@
     <div class="bg-[#131329] rounded-2xl p-5 h-fit">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-semibold">Hourly forecast</h3>
-        <button id="hourlyDayButton" class="flex items-center gap-1 bg-[#22224a] px-3 py-1.5 rounded-lg text-sm">
-          <span id="hourlyDayLabel">Tuesday</span> <img src="images/icon-dropdown.svg" alt="" class="w-3 h-3" />
-        </button>
+
+        <!-- Day selector dropdown -->
+        <div class="relative">
+          <button id="hourlyDayButton" class="flex items-center gap-1 bg-[#22224a] px-3 py-1.5 rounded-lg text-sm hover:bg-[#2b2b57] focus:outline-none focus:ring-2 focus:ring-white">
+            <span id="hourlyDayLabel">Tuesday</span> <img src="images/icon-dropdown.svg" alt="" class="w-3 h-3" />
+          </button>
+          <div id="hourlyDayMenu" class="hidden absolute right-0 mt-2 w-40 bg-[#22224a] rounded-lg shadow-xl p-2 z-20">
+            <button data-day-index="0" class="day-option w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm"></button>
+            <button data-day-index="1" class="day-option w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm"></button>
+            <button data-day-index="2" class="day-option w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm"></button>
+            <button data-day-index="3" class="day-option w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm"></button>
+            <button data-day-index="4" class="day-option w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm"></button>
+            <button data-day-index="5" class="day-option w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm"></button>
+            <button data-day-index="6" class="day-option w-full text-left px-3 py-2 rounded hover:bg-[#171732] focus:outline-none focus:ring-2 focus:ring-white text-sm"></button>
+          </div>
+        </div>
       </div>
+
       <div class="flex flex-col gap-3" id="hourlyForecastContainer">
         <div class="flex items-center justify-between bg-[#171732] rounded-lg px-4 py-3">
           <span class="flex items-center gap-3"><img src="images/icon-overcast.webp" alt="" class="w-6 h-6" id="hour0Icon" /> <span id="hour0Label">3 PM</span></span>
@@ -155,6 +290,7 @@
     </div>
 
   </div>
-<script src="script.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
